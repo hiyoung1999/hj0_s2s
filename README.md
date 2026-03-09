@@ -33,13 +33,16 @@ s2s_cxx_ws/
 
 ### 第三方库准备
 
-1. **MuJoCo 3.3.7**
-   - 下载或编译得到 `libmujoco.so`，放入 `lib/mujoco337/lib/`
-   - 目录结构示例：`lib/mujoco337/include/`, `lib/mujoco337/lib/libmujoco.so`
+仓库内提供压缩包，clone 后解压即可：
 
-2. **LibTorch**
-   - 从 [PyTorch 官网](https://pytorch.org/get-started/locally/) 下载 CPU 版 LibTorch
-   - 解压到 `lib/libtorch/`
+```bash
+cd lib
+unzip mujoco337.zip    # 得到 mujoco337/
+cat libtorch.zip.aa libtorch.zip.ab > libtorch.zip && unzip libtorch.zip && rm libtorch.zip
+cd ..
+```
+
+> **说明**：`src/hj0_description/usd/` 因体积较大未纳入 Git，Isaac Sim 用户可自行导出。
 
 ---
 

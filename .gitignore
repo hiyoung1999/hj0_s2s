@@ -3,8 +3,10 @@ build/
 install/
 log/
 
-# Third-party libs (large, fetch separately)
-lib/
+# Third-party libs: 跟踪 .zip/.zip.aa/.zip.ab，忽略解压后的目录
+lib/libtorch/
+lib/mujoco337/
+lib/libtorch.zip
 
 # Large USD assets
 src/hj0_description/usd/
