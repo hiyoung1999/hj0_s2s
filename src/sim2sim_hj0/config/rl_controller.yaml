@@ -1,0 +1,46 @@
+# RL policy controller config for sim2sim_hj0 (standalone, no ROS2)
+# Aligned with training: logs/rsl_rl/dog_v1_1_amp_flat_adjust/2026-03-06_14-33-26/params/env.yaml
+
+RL_policy_path: "../policy/policy.pt"   # path to .pt model (relative to config dir or absolute)
+
+## OBSERVATION ##
+RL_obs_dim: 45                          # Observation dimension
+RL_obs_his_length: 10                   # Observation history length
+RL_obs_flatten: false                   # Flatten observation
+
+## ACTION ##
+RL_action_dim: 12                       # Action dimension
+RL_action_his_length: 10                # Action history length
+
+# Default joint positions [rad] - FL(3) FR(3) RL(3) RR(3), per leg: (hip, thigh, calf)
+# Match training init_state.joint_pos
+RL_default_jit_pos: [0.0, 0.9, -1.8, 0.0, 0.9, -1.8, 0.0, 0.9, -1.8, 0.0, 0.9, -1.8]
+
+# PD gains per joint - match training actuators (hip Kp=150 Kd=4, thigh/calf Kp=200 Kd=5)
+RL_jit_kp: [150.0, 200.0, 200.0, 150.0, 200.0, 200.0, 150.0, 200.0, 200.0, 150.0, 200.0, 200.0]
+RL_jit_kd: [4.0, 5.0, 5.0, 4.0, 5.0, 5.0, 4.0, 5.0, 5.0, 4.0, 5.0, 5.0]
+
+# Observation term order (must match policy input)
+RL_obs_terms: ["omega", "projected_g", "vel_cmd", "jit_pos", "jit_vel", "last_action"]
+
+RL_obs_cfg:
+  omega:       { clip_range: [-100.0, 100.0] }
+  projected_g: { clip_range: [-1.0, 1.0] }
+  vel_cmd:     { clip_range: [-10.0, 10.0] }
+  jit_pos:     { clip_range: [-100.0, 100.0] }
+  jit_vel:     { clip_range: [-100.0, 100.0] }
+  last_action: { clip_range: [-100.0, 100.0] }
+  # Optional per-term: fil_gain: [50.0, 100.0]  # fc [Hz], fs [Hz]
+
+RL_action_terms: ["jit_pos"]
+RL_action_cfg:
+  jit_pos:
+    clip_range: [-100.0, 100.0]
+    action_scale: 0.5    # match training actions.joint_pos.scale
+    # Optional: fil_gain: [50.0, 100.0]
+
+# Velocity command scale [vx, vy, wz] - match training commands.base_velocity.ranges
+# lin_vel_x: [-4,4], lin_vel_y: [-0.6,0.6], ang_vel_z: [-1.57,1.57]
+vel_cmd_scale: [5.0, 0.6, 1.57]
+
+# Optional: RL_device: "cpu" | "cuda"  (default: cpu)

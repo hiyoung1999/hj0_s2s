@@ -1,0 +1,17 @@
+# Build
+build/
+install/
+log/
+
+# Third-party libs (large, fetch separately)
+lib/
+
+# Large USD assets
+src/hj0_description/usd/
+
+# IDE
+.vscode/
+.idea/
+
+# Policy model (configurable path)
+*.pt
