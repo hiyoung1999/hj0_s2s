@@ -8,8 +8,8 @@ lib/libtorch/
 lib/mujoco337/
 lib/libtorch.zip
 
-# Large USD assets
-src/hj0_description/usd/
+# hj0_description: 跟踪 .zip，忽略解压后的目录
+src/hj0_description/
 
 # IDE
 .vscode/

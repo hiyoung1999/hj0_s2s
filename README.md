@@ -40,9 +40,12 @@ cd lib
 unzip mujoco337.zip    # 得到 mujoco337/
 cat libtorch.zip.aa libtorch.zip.ab > libtorch.zip && unzip libtorch.zip && rm libtorch.zip
 cd ..
+
+cd ..
+unzip src/hj0_description.zip    # 在根目录解压，得到 src/hj0_description/
 ```
 
-> **说明**：`src/hj0_description/usd/` 因体积较大未纳入 Git，Isaac Sim 用户可自行导出。
+> **说明**：`hj0_description.zip` 不含 `usd/` 目录，Isaac Sim 用户可自行导出。
 
 ---
 
